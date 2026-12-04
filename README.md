@@ -1,6 +1,6 @@
 # Library Management System
 
-A Java project for building a library management system. The current version includes book and member records, a rectangle area calculator, and price utilities. The application demonstrates these classes with sample data.
+A Java project for building a library management system. The project contains book and member records, a library stock service, and reusable title, date, score, and price utilities. The application demonstrates these classes with sample data.
 
 ## Requirements
 
@@ -22,3 +22,5 @@ Run the style checks with `mvn checkstyle:check`. The project uses the Google Ja
 mvn dependency:copy-dependencies
 java -cp "target/classes;target/dependency/*" com.hitms.lms.Colors
 ```
+
+The source is organized into `model`, `service`, and `util` packages. The library service adds books and tracks available copies when they are issued or returned.

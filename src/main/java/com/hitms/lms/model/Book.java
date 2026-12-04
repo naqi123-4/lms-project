@@ -1,4 +1,4 @@
-package com.hitms.lms;
+package com.hitms.lms.model;
 
 /** Stores the identifying details of a library book. */
 public class Book {
