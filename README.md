@@ -9,7 +9,8 @@ From `lab01_intro`, run:
 ```sh
 mvn compile
 java -cp target/classes com.hitms.lab01.HelloWorld
-mvn compile exec:java -Dexec.mainClass=com.hitms.lab01.Colors
+mvn dependency:copy-dependencies
+java -cp "target/classes;target/dependency/*" com.hitms.lab01.Colors
 mvn checkstyle:check
 ```
 
