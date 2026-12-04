@@ -1,11 +1,15 @@
 package com.hitms.lms.service;
 
+import com.hitms.lms.exception.BookUnavailableException;
+import com.hitms.lms.exception.MemberNotFoundException;
 import com.hitms.lms.model.Book;
+import com.hitms.lms.model.Member;
 import java.util.HashMap;
 import java.util.Map;
 
 /** Manages book stock in a library catalogue. */
 public class LibraryService {
+  private final Map<String, Member> members = new HashMap<>();
   private final Map<String, Book> books = new HashMap<>();
   private final Map<String, Integer> availableCopies = new HashMap<>();
   private final Map<String, Integer> totalCopies = new HashMap<>();
@@ -30,11 +34,14 @@ public class LibraryService {
    *
    * @param isbn the ISBN of the book
    * @return true if a copy was issued
+   * @throws BookUnavailableException if no copy is available
    */
-  public boolean issueBook(String isbn) {
+  public boolean issueBook(String isbn) throws BookUnavailableException {
     int available = availableCopies.getOrDefault(isbn, 0);
     if (available == 0) {
-      return false;
+      Book book = books.get(isbn);
+      String title = book == null ? isbn : book.getTitle();
+      throw new BookUnavailableException("No copies available for: " + title);
     }
     availableCopies.put(isbn, available - 1);
     return true;
@@ -63,5 +70,29 @@ public class LibraryService {
    */
   public int getAvailableCopies(String isbn) {
     return availableCopies.getOrDefault(isbn, 0);
+  }
+
+  /**
+   * Registers a member.
+   *
+   * @param member the member to register
+   */
+  public void registerMember(Member member) {
+    members.put(member.getMemberId(), member);
+  }
+
+  /**
+   * Finds a registered member.
+   *
+   * @param memberId the member identifier
+   * @return the registered member
+   * @throws MemberNotFoundException if the identifier is not registered
+   */
+  public Member findMember(String memberId) throws MemberNotFoundException {
+    Member member = members.get(memberId);
+    if (member == null) {
+      throw new MemberNotFoundException("Member not found: " + memberId);
+    }
+    return member;
   }
 }

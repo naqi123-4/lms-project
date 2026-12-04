@@ -1,10 +1,16 @@
 package com.hitms.lms;
 
+import com.hitms.lms.exception.BookUnavailableException;
+import com.hitms.lms.exception.MemberNotFoundException;
 import com.hitms.lms.model.Book;
 import com.hitms.lms.model.Member;
 import com.hitms.lms.service.LibraryService;
+import com.hitms.lms.util.AppLogger;
+import com.hitms.lms.util.DivisionDemo;
 import com.hitms.lms.util.LibraryUtils;
+import com.hitms.lms.util.MaxFinder;
 import com.hitms.lms.util.ReportUtil;
+import java.io.IOException;
 import java.time.LocalDate;
 
 /** Demonstrates the library records and utility methods. */
@@ -26,10 +32,32 @@ public class Main {
     System.out.println("Days between: " + LibraryUtils.daysBetween(
         LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 15)));
     ReportUtil.printReport(new int[] {78, 92, 55, 88});
-    System.out.println("Book issued: " + library.issueBook(book.getIsbn()));
+    try {
+      System.out.println("Book issued: " + library.issueBook(book.getIsbn()));
+      library.issueBook(book.getIsbn());
+      library.issueBook(book.getIsbn());
+    } catch (BookUnavailableException exception) {
+      System.out.println("Issue failed: " + exception.getMessage());
+    }
     System.out.println("Available after issue: " + library.getAvailableCopies(book.getIsbn()));
     System.out.println("Book returned: " + library.returnBook(book.getIsbn()));
     System.out.println("Available after return: " + library.getAvailableCopies(book.getIsbn()));
+    library.registerMember(member);
+    try {
+      System.out.println("Registered member: " + library.findMember("M001").getName());
+      library.findMember("M999");
+    } catch (MemberNotFoundException exception) {
+      System.out.println(exception.getMessage());
+    }
+    System.out.println("Division result: " + DivisionDemo.safeDivide(10, 2));
+    DivisionDemo.safeDivide(10, 0);
+    System.out.println("Maximum: " + MaxFinder.findMax(new int[] {-5, -2, -9}));
+    try {
+      AppLogger.logProgress();
+      System.out.println("Progress written to app.log");
+    } catch (IOException exception) {
+      System.out.println("Could not write app.log: " + exception.getMessage());
+    }
     System.out.println("Rectangle area: " + area);
     System.out.println("Total price: " + PriceUtils.total(prices));
     System.out.println("Average price: " + PriceUtils.average(prices));
