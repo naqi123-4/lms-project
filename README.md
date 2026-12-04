@@ -1,17 +1,24 @@
-# Library Management System - Software Construction Labs
+# Library Management System
 
-This repository contains the practical work for the software construction labs. Lab 1 sets up a Maven project and verifies the Java toolchain.
+A Java project for building a library management system. The current version includes book and member records, a rectangle area calculator, and price utilities. The application demonstrates these classes with sample data.
 
-## Lab 1
+## Requirements
 
-From `lab01_intro`, run:
+- JDK 17 or newer
+- Apache Maven
+
+## Build and run
 
 ```sh
 mvn compile
-java -cp target/classes com.hitms.lab01.HelloWorld
-mvn dependency:copy-dependencies
-java -cp "target/classes;target/dependency/*" com.hitms.lab01.Colors
-mvn checkstyle:check
+java -cp target/classes com.hitms.lms.Main
 ```
 
-Requires JDK 17 or newer and Maven.
+Run the style checks with `mvn checkstyle:check`. The project uses the Google Java Style configuration provided by the Maven Checkstyle plugin.
+
+`HelloWorld` and `Colors` are small console examples. To run the color example on Windows:
+
+```sh
+mvn dependency:copy-dependencies
+java -cp "target/classes;target/dependency/*" com.hitms.lms.Colors
+```
