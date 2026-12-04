@@ -38,13 +38,25 @@ public class LibraryService {
    */
   public boolean issueBook(String isbn) throws BookUnavailableException {
     int available = availableCopies.getOrDefault(isbn, 0);
-    if (available == 0) {
-      Book book = books.get(isbn);
-      String title = book == null ? isbn : book.getTitle();
+    Book book = books.get(isbn);
+    String title = book == null ? isbn : book.getTitle();
+    availableCopies.put(isbn, issueBook(available, title));
+    return true;
+  }
+
+  /**
+   * Calculates the stock remaining after an issue.
+   *
+   * @param availableCopies the current stock
+   * @param title the book title
+   * @return the remaining stock
+   * @throws BookUnavailableException if no copies are available
+   */
+  public int issueBook(int availableCopies, String title) throws BookUnavailableException {
+    if (availableCopies <= 0) {
       throw new BookUnavailableException("No copies available for: " + title);
     }
-    availableCopies.put(isbn, available - 1);
-    return true;
+    return availableCopies - 1;
   }
 
   /**
