@@ -25,7 +25,7 @@ import java.util.List;
 public class Main {
 
   /**
-   * Prints sample results from the calculator and price utilities.
+   * Runs the catalogue, lending, notification and utility demonstrations.
    *
    * @param args command-line arguments (unused)
    */

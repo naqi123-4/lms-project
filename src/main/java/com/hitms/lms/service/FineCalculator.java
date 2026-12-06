@@ -6,7 +6,11 @@ public class FineCalculator {
   private static final double FINE_PER_DAY = 0.5;
   private static final double MAX_FINE = 20.0;
 
-  /** Calculates the fine for the number of days overdue. */
+  /** Calculates the fine for the number of days overdue.
+   *
+   * @param daysOverdue the number of days overdue
+   * @return the fine after applying the grace period and maximum
+   */
   public double calculateFine(int daysOverdue) {
     return capFine(calculateRawFine(daysOverdue));
   }

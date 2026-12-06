@@ -7,7 +7,7 @@ import com.hitms.lms.model.Member;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Manages book stock in a library catalogue. */
+/** Manages book stock and member records, with books added to the shared catalogue. */
 public class LibraryService {
   private final Map<String, Member> members = new HashMap<>();
   private final Map<String, Book> books = new HashMap<>();
@@ -19,6 +19,8 @@ public class LibraryService {
    *
    * @param book the book to add
    * @param copies the number of copies
+   * @throws IllegalArgumentException if copies are not positive or the ISBN is already registered
+   * @throws NullPointerException if the book or its ISBN is null
    */
   public void addBook(Book book, int copies) {
     if (copies <= 0 || books.containsKey(book.getIsbn())) {
@@ -35,7 +37,7 @@ public class LibraryService {
    *
    * @param isbn the ISBN of the book
    * @return true if a copy was issued
-   * @throws BookUnavailableException if no copy is available
+   * @throws BookUnavailableException if the ISBN is unknown or no copy is available
    */
   public boolean issueBook(String isbn) throws BookUnavailableException {
     int available = availableCopies.getOrDefault(isbn, 0);
@@ -64,7 +66,7 @@ public class LibraryService {
    * Returns one previously issued copy.
    *
    * @param isbn the ISBN of the book
-   * @return true if the return was recorded
+   * @return true if the return was recorded, or false if unknown or all copies are available
    */
   public boolean returnBook(String isbn) {
     Integer total = totalCopies.get(isbn);
@@ -86,9 +88,10 @@ public class LibraryService {
   }
 
   /**
-   * Registers a member.
+   * Registers a member, replacing an existing member with the same ID.
    *
    * @param member the member to register
+   * @throws NullPointerException if member is null
    */
   public void registerMember(Member member) {
     members.put(member.getMemberId(), member);
