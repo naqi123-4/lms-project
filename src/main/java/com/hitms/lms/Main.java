@@ -9,6 +9,7 @@ import com.hitms.lms.model.LibraryItemFactory;
 import com.hitms.lms.model.Loan;
 import com.hitms.lms.model.Magazine;
 import com.hitms.lms.model.Member;
+import com.hitms.lms.service.FineCalculator;
 import com.hitms.lms.service.LibraryDatabase;
 import com.hitms.lms.service.LibraryService;
 import com.hitms.lms.util.AppLogger;
@@ -48,6 +49,7 @@ public class Main {
         + ", please return '" + item + "' - it is overdue."));
     loan.addObserver((item, name) -> System.out.println("[LIBRARIAN] Overdue: " + item));
     loan.notifyOverdue();
+    System.out.println("Fine for 10 overdue days: " + new FineCalculator().calculateFine(10));
     // LibraryItem is abstract and cannot be instantiated directly.
     List<LibraryItem> catalogue = List.of(book,
         new Dvd("The Matrix", "D-014"),
