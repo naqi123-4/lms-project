@@ -44,8 +44,8 @@ public class Main {
     System.out.println("Available after return: " + library.getAvailableCopies(book.getIsbn()));
     library.registerMember(member);
     try {
-      System.out.println("Registered member: " + library.findMember("M001").getName());
-      library.findMember("M999");
+      System.out.println("Registered member: " + library.findMemberById("M001").getName());
+      library.findMemberById("M999");
     } catch (MemberNotFoundException exception) {
       System.out.println(exception.getMessage());
     }
