@@ -25,6 +25,7 @@ public class LibraryService {
       throw new IllegalArgumentException("Copies must be positive and ISBN must be new");
     }
     books.put(book.getIsbn(), book);
+    LibraryDatabase.getInstance().addItem(book);
     availableCopies.put(book.getIsbn(), copies);
     totalCopies.put(book.getIsbn(), copies);
   }

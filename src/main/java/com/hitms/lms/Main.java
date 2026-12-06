@@ -5,8 +5,11 @@ import com.hitms.lms.exception.MemberNotFoundException;
 import com.hitms.lms.model.Book;
 import com.hitms.lms.model.Dvd;
 import com.hitms.lms.model.LibraryItem;
+import com.hitms.lms.model.LibraryItemFactory;
+import com.hitms.lms.model.Loan;
 import com.hitms.lms.model.Magazine;
 import com.hitms.lms.model.Member;
+import com.hitms.lms.service.LibraryDatabase;
 import com.hitms.lms.service.LibraryService;
 import com.hitms.lms.util.AppLogger;
 import com.hitms.lms.util.DivisionDemo;
@@ -28,8 +31,23 @@ public class Main {
   public static void main(String[] args) {
     final int area = AreaCalculator.calculateArea(5, 4);
     final double[] prices = {120.0, 200.0, 130.0};
-    Book book = new Book("Clean Code", "Robert C. Martin", "9780132350884");
+    final Book book = new Book("Clean Code", "Robert C. Martin", "9780132350884");
     final Member member = new Member("M001", "Syed Naqi");
+    LibraryDatabase firstDb = LibraryDatabase.getInstance();
+    LibraryDatabase secondDb = LibraryDatabase.getInstance();
+    LibraryItem dvd = LibraryItemFactory.createLibraryItem("dvd", "The Matrix", "D-014");
+    firstDb.addItem(dvd);
+    System.out.println("Same database instance: " + (firstDb == secondDb));
+    System.out.println("Shared catalogue item: " + secondDb.findItem("D-014"));
+    for (String type : List.of("book", "dvd", "magazine")) {
+      LibraryItem item = LibraryItemFactory.createLibraryItem(type, "Sample " + type, type + "-01");
+      System.out.println("Factory " + type + ": " + item.getLoanPeriodDays() + " days");
+    }
+    Loan loan = new Loan(dvd, member.getName(), LocalDate.now().minusDays(1));
+    loan.addObserver((item, name) -> System.out.println("[EMAIL] " + name
+        + ", please return '" + item + "' - it is overdue."));
+    loan.addObserver((item, name) -> System.out.println("[LIBRARIAN] Overdue: " + item));
+    loan.notifyOverdue();
     // LibraryItem is abstract and cannot be instantiated directly.
     List<LibraryItem> catalogue = List.of(book,
         new Dvd("The Matrix", "D-014"),
