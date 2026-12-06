@@ -33,7 +33,7 @@ public class LibraryService {
    * Issues one available copy.
    *
    * @param isbn the ISBN of the book
-   * @return true if a copy was issued
+   * @return true after an available copy is issued
    * @throws BookUnavailableException if no copy is available
    */
   public boolean issueBook(String isbn) throws BookUnavailableException {
