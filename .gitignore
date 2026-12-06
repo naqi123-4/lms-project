@@ -3,3 +3,7 @@
 *.iml
 app.log
 app.log.*
+
+*.class
+.settings/
+.classpath
