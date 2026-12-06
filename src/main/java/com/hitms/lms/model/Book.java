@@ -1,8 +1,7 @@
 package com.hitms.lms.model;
 
 /** Stores the identifying details of a library book. */
-public class Book {
-  private final String title;
+public class Book extends LibraryItem {
   private final String author;
   private final String isbn;
 
@@ -14,18 +13,14 @@ public class Book {
    * @param isbn the book's ISBN
    */
   public Book(String title, String author, String isbn) {
-    this.title = title;
+    super(title, isbn);
     this.author = author;
     this.isbn = isbn;
   }
 
-  /**
-   * Returns the book title.
-   *
-   * @return the book title
-   */
-  public String getTitle() {
-    return this.title;
+  @Override
+  public int getLoanPeriodDays() {
+    return 14;
   }
 
   /**

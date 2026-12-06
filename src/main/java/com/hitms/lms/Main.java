@@ -3,6 +3,9 @@ package com.hitms.lms;
 import com.hitms.lms.exception.BookUnavailableException;
 import com.hitms.lms.exception.MemberNotFoundException;
 import com.hitms.lms.model.Book;
+import com.hitms.lms.model.Dvd;
+import com.hitms.lms.model.LibraryItem;
+import com.hitms.lms.model.Magazine;
 import com.hitms.lms.model.Member;
 import com.hitms.lms.service.LibraryService;
 import com.hitms.lms.util.AppLogger;
@@ -12,6 +15,7 @@ import com.hitms.lms.util.MaxFinder;
 import com.hitms.lms.util.ReportUtil;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
 /** Demonstrates the library records and utility methods. */
 public class Main {
@@ -26,6 +30,13 @@ public class Main {
     final double[] prices = {120.0, 200.0, 130.0};
     Book book = new Book("Clean Code", "Robert C. Martin", "9780132350884");
     final Member member = new Member("M001", "Syed Naqi");
+    // LibraryItem is abstract and cannot be instantiated directly.
+    List<LibraryItem> catalogue = List.of(book,
+        new Dvd("The Matrix", "D-014"),
+        new Magazine("National Geographic", "M-102"));
+    for (LibraryItem item : catalogue) {
+      System.out.println(item + ": loan period = " + item.getLoanPeriodDays() + " days");
+    }
     LibraryService library = new LibraryService();
     library.addBook(book, 2);
     System.out.println("Formatted title: " + LibraryUtils.formatTitle(" the great gatsby "));
@@ -65,3 +76,4 @@ public class Main {
     System.out.println("Member: " + member.getName() + " (" + member.getMemberId() + ")");
   }
 }
+
