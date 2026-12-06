@@ -76,4 +76,3 @@ public class Main {
     System.out.println("Member: " + member.getName() + " (" + member.getMemberId() + ")");
   }
 }
-
