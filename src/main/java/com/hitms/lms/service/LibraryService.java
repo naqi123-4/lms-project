@@ -107,4 +107,15 @@ public class LibraryService {
     }
     return member;
   }
+
+  /**
+   * Looks up a member by library ID.
+   *
+   * @param memberId the member identifier
+   * @return the matching member
+   * @throws MemberNotFoundException if the identifier is not registered
+   */
+  public Member findMemberById(String memberId) throws MemberNotFoundException {
+    return findMember(memberId);
+  }
 }
